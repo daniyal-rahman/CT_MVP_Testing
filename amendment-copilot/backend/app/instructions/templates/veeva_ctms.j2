@@ -1,0 +1,37 @@
+# CTMS Update Instructions - {{ amendment.protocol_number or 'Protocol' }}
+
+## Change Summary
+{{ change.description }}
+
+## Section
+{{ change.section_title or 'N/A' }} ({{ change.section_number or 'N/A' }})
+
+## Action Required
+
+### 1. Update Protocol Version
+- Navigate to: Study → Protocol → Version History
+- Create new protocol version: {{ amendment.protocol_version_new or 'New Version' }}
+- Link amendment document to new version
+
+### 2. Update Study Configuration
+- Navigate to: Study → Configuration
+- Review and update affected study parameters:
+  - {{ change.section_title or 'Section' }}: {{ change.description }}
+
+### 3. Update Site Documentation
+- Navigate to: Sites → Documents
+- Ensure all sites have access to updated protocol version
+- Update site-specific configurations if needed
+
+### 4. Notify Stakeholders
+- Send notification to study team
+- Update study status in CTMS
+- Document change in study log
+
+## Copy-Paste Content
+
+**Protocol:** {{ amendment.protocol_number or 'N/A' }}
+**Version:** {{ amendment.protocol_version_old or 'N/A' }} → {{ amendment.protocol_version_new or 'N/A' }}
+**Change:** {{ change.description }}
+**Section:** {{ change.section_title or 'N/A' }}
+

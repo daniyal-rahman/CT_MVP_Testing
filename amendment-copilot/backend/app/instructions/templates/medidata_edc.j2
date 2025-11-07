@@ -1,0 +1,55 @@
+# EDC Update Instructions - {{ amendment.protocol_number or 'Protocol' }}
+
+## Change Description
+{{ change.description }}
+
+## Section
+{{ change.section_title or 'N/A' }} ({{ change.section_number or 'N/A' }})
+
+## Action Required
+
+### 1. Update Case Report Form (CRF)
+- Navigate to: Study Setup → Forms → {{ change.section_title or 'Relevant Section' }}
+- Update the following fields:
+{% if change.old_text %}
+**Old Value:**
+{{ change.old_text }}
+
+**New Value:**
+{{ change.new_text }}
+{% else %}
+**Update:** {{ change.description }}
+{% endif %}
+
+### 2. Update Validation Rules
+- Navigate to: Study Setup → Edit Checks
+- Add validation for the updated criteria
+- Ensure data entry rules reflect the change
+
+### 3. Update Edit Checks
+```javascript
+// Example validation rule for {{ change.section_title }}
+if ({{ change.section_number or 'section' }}.value != expected_value) {
+    showError("{{ change.description }}");
+}
+```
+
+### 4. Test the Changes
+- Create test case in UAT environment
+- Verify validation rules work correctly
+- Confirm data entry matches new requirements
+
+## Copy-Paste Content
+
+**Section:** {{ change.section_title or 'N/A' }}
+**Change:** {{ change.description }}
+{% if change.new_text %}
+**New Text:** {{ change.new_text }}
+{% endif %}
+{% if change.structured_data %}
+**Parameters:**
+{% for key, value in change.structured_data.items() %}
+- {{ key }}: {{ value }}
+{% endfor %}
+{% endif %}
+

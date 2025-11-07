@@ -1,0 +1,46 @@
+# Training Update Instructions - {{ amendment.protocol_number or 'Protocol' }}
+
+## Change Summary
+{{ change.description }}
+
+## Training Materials to Update
+
+### 1. Protocol Training Deck
+- **Section:** {{ change.section_title or 'N/A' }}
+- **Change:** {{ change.description }}
+- **Impact:** {{ change.severity.value|upper }}
+
+### 2. Site Training Materials
+- Update protocol overview slides
+- Revise inclusion/exclusion criteria presentation
+- Update visit schedule training materials
+- Modify data collection procedures if needed
+
+### 3. Training Checklist
+- [ ] Protocol training deck updated
+- [ ] Site investigator meeting materials updated
+- [ ] Data entry training materials updated
+- [ ] Monitoring plan updated (if applicable)
+- [ ] Coordinator training updated
+
+### 4. Staff Notification
+**Subject:** Protocol Amendment - Training Required
+
+A protocol amendment has been made affecting {{ change.section_title or 'the study' }}.
+
+**Key Changes:**
+{{ change.description }}
+
+**Action Required:**
+- Complete updated protocol training
+- Review revised procedures
+- Confirm understanding with study PI
+
+## Copy-Paste Content
+
+**Protocol:** {{ amendment.protocol_number or 'N/A' }}
+**Amendment:** {{ amendment.protocol_version_old or 'N/A' }} → {{ amendment.protocol_version_new or 'N/A' }}
+**Section:** {{ change.section_title or 'N/A' }}
+**Change:** {{ change.description }}
+**Severity:** {{ change.severity.value|upper }}
+

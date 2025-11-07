@@ -1,0 +1,50 @@
+# IRT Update Instructions - {{ amendment.protocol_number or 'Protocol' }}
+
+## Change Summary
+{{ change.description }}
+
+## Section
+{{ change.section_title or 'N/A' }} ({{ change.section_number or 'N/A' }})
+
+## Action Required
+
+### 1. Update Randomization Rules
+- Navigate to: Study Configuration → Randomization
+{% if change.change_type.value == 'inclusion_criteria' or change.change_type.value == 'exclusion_criteria' %}
+- Review eligibility criteria:
+  - **Old:** {{ change.old_text or 'See previous version' }}
+  - **New:** {{ change.new_text or change.description }}
+- Update stratification if criteria affect randomization
+{% endif %}
+
+### 2. Update Drug Assignment Rules
+{% if change.change_type.value == 'dosing' %}
+- Navigate to: Study Configuration → Drug Assignment
+- Update dosing rules:
+  - **New Dosing:** {{ change.new_text or change.description }}
+{% endif %}
+
+### 3. Update Visit Schedule
+{% if change.change_type.value == 'visit_schedule' %}
+- Navigate to: Study Configuration → Visits
+- Update visit windows and timing
+- Adjust drug supply calculations if needed
+{% endif %}
+
+### 4. Test Configuration
+- Create test randomization
+- Verify drug assignment logic
+- Confirm supply calculations are correct
+
+## Copy-Paste Content
+
+**Study:** {{ amendment.protocol_number or 'N/A' }}
+**Change Type:** {{ change.change_type.value }}
+**Description:** {{ change.description }}
+{% if change.structured_data %}
+**Parameters:**
+{% for key, value in change.structured_data.items() %}
+- {{ key }}: {{ value }}
+{% endfor %}
+{% endif %}
+
