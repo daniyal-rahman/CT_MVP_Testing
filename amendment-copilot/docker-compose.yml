@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: amendment_user
+      POSTGRES_PASSWORD: dev_password_123
+      POSTGRES_DB: amendment_copilot
+    ports:
+      - "5433:5432"  # Use 5433 externally to avoid conflict with local PostgreSQL
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+
